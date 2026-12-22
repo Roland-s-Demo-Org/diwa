@@ -61,11 +61,11 @@ catch(Exception $ex) {
                 <form action="?page=newthread" method="post">
                     <div class="form-group">
                         <label for="title">Title:</label>
-                        <input type="text" class="form-control" name="title" value="<?php echo isset($_POST['title']) ? $_POST['title'] : ''; ?>" id="title">
+                        <input type="text" class="form-control" name="title" value="<?php echo isset($_POST['title']) ? htmlentities($_POST['title'], ENT_QUOTES) : ''; ?>" id="title">
                     </div>
                     <div class="form-group">
                         <label for="post">Your Post:</label>
-                        <textarea class="form-control" rows="5" name="post" id="post"><?php echo isset($_POST['post']) ? $_POST['post'] : ''; ?></textarea>
+                        <textarea class="form-control" rows="5" name="post" id="post"><?php echo isset($_POST['post']) ? htmlentities($_POST['post'], ENT_QUOTES) : ''; ?></textarea>
                     </div>
                     <?php if(1 === $_SESSION['user']['is_admin']) { ?>
                         <div  class="checkbox">
